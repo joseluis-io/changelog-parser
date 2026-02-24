@@ -1,4 +1,6 @@
-package io.joseluis;
+package io.joseluis.writer;
+
+import io.joseluis.model.ChangeEntry;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -8,7 +10,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class SpecificChangeWriter implements ChangeWriter {
+public class TextChangeWriter implements ChangeWriter {
 
     private static final DateTimeFormatter OUTPUT_DATE_FORMATTER = DateTimeFormatter.ofPattern("MM/dd/yyyy");
     private static final String SEPARATOR = "|";

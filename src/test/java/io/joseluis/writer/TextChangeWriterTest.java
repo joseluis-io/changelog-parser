@@ -1,5 +1,6 @@
-package io.joseluis;
+package io.joseluis.writer;
 
+import io.joseluis.model.ChangeEntry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -14,7 +15,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class SpecificChangeWriterTest {
+class TextChangeWriterTest {
 
     private ChangeWriter writer;
 
@@ -23,7 +24,7 @@ class SpecificChangeWriterTest {
 
     @BeforeEach
     void setUp() {
-        writer = new SpecificChangeWriter();
+        writer = new TextChangeWriter();
     }
 
     @Test

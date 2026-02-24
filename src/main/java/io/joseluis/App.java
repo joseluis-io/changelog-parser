@@ -1,5 +1,11 @@
 package io.joseluis;
 
+import io.joseluis.model.ChangeEntry;
+import io.joseluis.parser.ChangeParser;
+import io.joseluis.parser.RegexChangeParser;
+import io.joseluis.writer.ChangeWriter;
+import io.joseluis.writer.TextChangeWriter;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,8 +39,8 @@ public class App {
             System.exit(1);
         }
 
-        ChangeParser parser = new SpecificChangeParser();
-        ChangeWriter writer = new SpecificChangeWriter();
+        ChangeParser parser = new RegexChangeParser();
+        ChangeWriter writer = new TextChangeWriter();
 
         try {
             System.out.println("Parsing file: " + inputPath.toAbsolutePath());

@@ -1,6 +1,7 @@
-package io.joseluis;
+package io.joseluis.parser;
 
-import java.io.File;
+import io.joseluis.model.ChangeEntry;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -14,11 +15,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-public class SpecificChangeParser implements ChangeParser {
+public class RegexChangeParser implements ChangeParser {
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("M/d/yyyy");
 
-    // REGEX ACTUALIZADAS: Ahora todas terminan en (.*) para capturar texto en la misma línea
     private static final Pattern HEADER_PATTERN = Pattern.compile("^(\\d{1,2}/\\d{1,2}/\\d{4}),\\s*(.*)$");
     private static final Pattern SUMMARY_PATTERN = Pattern.compile("^\\*\\)\\s*(.*)$");
     private static final Pattern DESCRIPTION_PATTERN = Pattern.compile("(?i)^Description:\\s*(.*)$");
@@ -27,12 +27,10 @@ public class SpecificChangeParser implements ChangeParser {
     private static final Pattern ADDED_FILES_PATTERN = Pattern.compile("(?i)^Added Files:\\s*(.*)$");
     private static final Pattern COMMENTS_PATTERN = Pattern.compile("(?i)^Comments:\\s*(.*)$");
 
-    // Modos de nuestra máquina de estados
     private enum ActiveField {
         NONE, SUMMARY, CHANGED_FILES, ADDED_FILES, DESCRIPTION, PURPOSE, COMMENTS
     }
 
-    // El contexto que viaja de línea en línea
     private static class StateContext {
         LocalDate currentDate;
         String currentAuthor;
@@ -63,7 +61,6 @@ public class SpecificChangeParser implements ChangeParser {
 
             Matcher m;
 
-            // 1. Cabecera (Fecha y Autor)
             if ((m = HEADER_PATTERN.matcher(trimmedLine)).matches()) {
                 context.currentDate = LocalDate.parse(m.group(1), DATE_FORMATTER);
                 context.currentAuthor = m.group(2);
@@ -71,7 +68,6 @@ public class SpecificChangeParser implements ChangeParser {
                 return;
             }
 
-            // 2. Nuevo Cambio (Summary)
             if ((m = SUMMARY_PATTERN.matcher(trimmedLine)).matches()) {
                 if (context.currentBuilder != null) {
                     result.add(context.currentBuilder.build()); // Guardamos el anterior
@@ -81,7 +77,7 @@ public class SpecificChangeParser implements ChangeParser {
                         .author(context.currentAuthor)
                         .summary(m.group(1).trim()); // Añadimos el texto de la misma línea
 
-                // ¡CRÍTICO! Entramos en modo SUMMARY para capturar líneas huérfanas
+                // orphan lines
                 context.activeField = ActiveField.SUMMARY;
                 return;
             }
@@ -123,11 +119,10 @@ public class SpecificChangeParser implements ChangeParser {
 
         } else if ((m = COMMENTS_PATTERN.matcher(line)).matches()) {
             context.activeField = ActiveField.COMMENTS;
-            // Si tienes un campo de comments en tu builder, úsalo. Si no, podrías meterlo en la descripción.
             addIfNotEmpty(m.group(1), builder::addDescription);
 
         } else {
-            // LÍNEA DE CONTINUACIÓN MULTILÍNEA
+            // multiline
             String trimmed = line.trim();
             boolean isNewBullet = trimmed.startsWith("-");
 
@@ -154,7 +149,6 @@ public class SpecificChangeParser implements ChangeParser {
         }
     }
 
-    // Mtodo auxiliar para no ensuciar el código con if(!isEmpty)
     private void addIfNotEmpty(String content, java.util.function.Consumer<String> consumer) {
         String cleanContent = content.trim();
         if (!cleanContent.isEmpty()) {

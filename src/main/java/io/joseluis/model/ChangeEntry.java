@@ -1,4 +1,4 @@
-package io.joseluis;
+package io.joseluis.model;
 
 import java.time.LocalDate;
 import java.util.*;

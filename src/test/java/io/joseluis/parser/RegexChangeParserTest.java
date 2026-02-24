@@ -1,5 +1,6 @@
-package io.joseluis;
+package io.joseluis.parser;
 
+import io.joseluis.model.ChangeEntry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -8,13 +9,13 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class SpecificChangeParserTest {
+class RegexChangeParserTest {
 
     private ChangeParser parser;
 
     @BeforeEach
     void setUp(){
-        parser = new SpecificChangeParser();
+        parser = new RegexChangeParser();
     }
 
     @Test

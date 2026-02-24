@@ -1,4 +1,6 @@
-package io.joseluis;
+package io.joseluis.writer;
+
+import io.joseluis.model.ChangeEntry;
 
 import java.io.IOException;
 import java.nio.file.Path;

@@ -15,10 +15,10 @@ The application features a hybrid CLI approach. You can provide the input and ou
 mvn clean package
 
 # 2. Run with default files (Fallback mode - Recommended for quick testing)
-java -jar target/changelog-parser-1.0-SNAPSHOT.jar
+java -jar target/ChangelogProcessor-1.0-SNAPSHOT.jar
 
 # OR Run with specific file paths
-java -jar target/changelog-parser-1.0-SNAPSHOT.jar path/to/your/input.txt path/to/output.txt
+java -jar target/ChangelogProcessor-1.0-SNAPSHOT.jar path/to/your/input.txt path/to/output.txt
 ```
 
 # Architecture & Design Decisions
